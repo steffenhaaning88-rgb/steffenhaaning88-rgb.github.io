@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spil-Riget – vælg et spil</title>
+<meta name="description" content="Gratis danske lærings- og eventyrspil til børn: matematik, dansk, engelsk, natur/teknologi og jul. Ingen reklamer, ingen konti.">
+<meta name="theme-color" content="#14112b">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<style>
+  :root{
+    --bg:#14112b; --bg2:#1f1a44; --ink:#fff8ec; --muted:#c9c2e8;
+    --card:#262056; --ring:rgba(255,255,255,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 80% -10%, #3b2a7a 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #123c5a 0%, transparent 60%),
+      var(--bg);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  /* twinkling stars */
+  .stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.6;animation:tw 3s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15}50%{opacity:.9}}
+
+  main{position:relative;z-index:1;max-width:1150px;margin:0 auto;padding:40px 20px 60px}
+
+  header{text-align:center;margin-bottom:28px}
+  h1{
+    font-size:clamp(40px,8vw,76px);margin:0;letter-spacing:1px;line-height:1;
+    background:linear-gradient(90deg,#ffd45c,#ff7eb6 50%,#7ee0ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 0 rgba(0,0,0,.35));
+  }
+  .tag{font-size:clamp(17px,2.4vw,21px);color:var(--muted);margin:12px 0 0}
+
+  .filters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:26px 0 30px}
+  .filters button{
+    font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;
+    background:var(--bg2);border:2px solid var(--ring);border-radius:999px;padding:9px 18px;
+    transition:transform .15s, background .15s, border-color .15s;
+  }
+  .filters button:hover{transform:translateY(-2px)}
+  .filters button[aria-pressed="true"]{background:#ffd45c;color:#2a1d00;border-color:#ffd45c}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+
+  .card{
+    display:flex;flex-direction:column;text-decoration:none;color:inherit;
+    background:var(--card);border:2px solid var(--ring);border-radius:24px;overflow:hidden;
+    box-shadow:0 10px 0 rgba(0,0,0,.25);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s;
+  }
+  .card:hover,.card:focus-visible{transform:translateY(-6px) rotate(-.4deg);box-shadow:0 16px 0 rgba(0,0,0,.25);border-color:rgba(255,255,255,.4);outline:none}
+  .card[hidden]{display:none}
+
+  .art{
+    height:150px;display:grid;place-items:center;position:relative;overflow:hidden;
+    font-size:78px;line-height:1;
+  }
+  .art .emo{filter:drop-shadow(0 6px 0 rgba(0,0,0,.25));transition:transform .25s}
+  .card:hover .art .emo{transform:scale(1.12) rotate(-6deg)}
+  .art .side{position:absolute;font-size:34px;opacity:.85}
+  .art .s1{left:18px;bottom:14px}.art .s2{right:20px;top:14px}
+  .badge{
+    position:absolute;top:12px;left:12px;font-size:13px;font-weight:800;letter-spacing:.5px;
+    background:rgba(0,0,0,.35);padding:5px 10px;border-radius:999px;
+  }
+
+  .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  h2{margin:0;font-size:25px}
+  .body p{margin:0;color:var(--muted);font-size:16px;line-height:1.45;flex:1}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.1)}
+  .play{
+    margin-top:6px;align-self:flex-start;font-weight:800;font-size:18px;
+    padding:11px 22px;border-radius:14px;color:#1b1300;
+    background:linear-gradient(#ffe27a,#ffbf2e);box-shadow:0 5px 0 #b97f00;
+  }
+  .card:active .play{transform:translateY(3px);box-shadow:0 2px 0 #b97f00}
+
+  /* per-game colours */
+  .lysoe   .art{background:linear-gradient(160deg,#2bd1b5,#0e6f8f)}
+  .ord     .art{background:linear-gradient(160deg,#ff9bd2,#8a4fd8)}
+  .monster .art{background:linear-gradient(160deg,#9be15d,#1f8f5a)}
+  .tal     .art{background:linear-gradient(160deg,#ffb347,#d4442b)}
+  .tal3d   .art{background:linear-gradient(160deg,#6c8cff,#3b1f8f)}
+  .jul     .art{background:linear-gradient(160deg,#ff5f6d,#9e1030)}
+
+  footer{text-align:center;color:var(--muted);margin-top:44px;font-size:15px;line-height:1.6}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+
+<main>
+  <header>
+    <h1>Spil-Riget</h1>
+    <p class="tag">Vælg et spil og tryk på det for at spille! 🎮</p>
+  </header>
+
+  <nav class="filters" aria-label="Vis spil efter fag">
+    <button type="button" data-f="alle" aria-pressed="true">Alle spil</button>
+    <button type="button" data-f="matematik" aria-pressed="false">🔢 Matematik</button>
+    <button type="button" data-f="dansk" aria-pressed="false">📖 Dansk</button>
+    <button type="button" data-f="engelsk" aria-pressed="false">🇬🇧 Engelsk</button>
+    <button type="button" data-f="natur" aria-pressed="false">🔬 Natur/teknologi</button>
+    <button type="button" data-f="jul" aria-pressed="false">🎄 Jul</button>
+  </nav>
+
+  <section class="grid" id="grid">
+
+    <a class="card lysoe" data-f="matematik natur" href="https://steffenhaaning88-rgb.github.io/Lysoe/">
+      <div class="art"><span class="badge">2.–5. KLASSE</span><span class="side s1">🌋</span><span class="side s2">🔭</span><span class="emo">🏝️</span></div>
+      <div class="body">
+        <h2>Lysø</h2>
+        <p>Byg den første forskningsstation på en ny vulkanø! Udforsk stranden, skoven, lavamarken, gletsjeren og havet, og brug matematik og natur/teknologi til at overleve.</p>
+        <div class="chips"><span class="chip">Matematik</span><span class="chip">Natur/teknologi</span><span class="chip">Overlevelse</span></div>
+        <span class="play">Spil ▶</span>
+      </div>
+    </a>
+
+    <a class="card tal" data-f="matematik" href="https://steffenhaaning88-rgb.github.io/talriget/">
+      <div class="art"><span class="badge">2.–4. KLASSE</span><span class="side s1">➗</span><span class="side s2">✖️</span><span class="emo">⚔️</span></div>
+      <div class="body">
+        <h2>Tal-Rigets Helte</h2>
+        <p>Et retro-rollespil, hvor du besejrer monstre ved at regne rigtigt. Saml guld, køb bedre udstyr og bliv Tal-Rigets største helt.</p>
+        <div class="chips"><span class="chip">Matematik</span><span class="chip">2D</span><span class="chip">Rollespil</span></div>
+        <span class="play">Spil ▶</span>
+      </div>
+    </a>
+
+    <a class="card tal3d" data-f="matematik" href="https://steffenhaaning88-rgb.github.io/3d-Talriget/">
+      <div class="art"><span class="badge">2.–4. KLASSE</span><span class="side s1">🐉</span><span class="side s2">💎</span><span class="emo">🏰</span></div>
+      <div class="body">
+        <h2>Tal-Rigets Helte 3D</h2>
+        <p>Det store 3D-eventyr med 30 zoner, 91 monstre og 30 bosser. Fra Grønningen og Dragebjerget hele vejen op til Tal-Rigets Tinde.</p>
+        <div class="chips"><span class="chip">Matematik</span><span class="chip">3D</span><span class="chip">Eventyr</span></div>
+        <span class="play">Spil ▶</span>
+      </div>
+    </a>
+
+    <a class="card ord" data-f="dansk engelsk" href="https://steffenhaaning88-rgb.github.io/ordriget/">
+      <div class="art"><span class="badge">DANSK &amp; ENGELSK</span><span class="side s1">✏️</span><span class="side s2">⭐</span><span class="emo">📚</span></div>
+      <div class="body">
+        <h2>Ord-Rigets Helte</h2>
+        <p>Rejs gennem Ord-riget med dit kæledyr og besejr monstre med rim, vokaler, navneord og engelske gloser.</p>
+        <div class="chips"><span class="chip">Dansk</span><span class="chip">Engelsk</span><span class="chip">Rollespil</span></div>
+        <span class="play">Spil ▶</span>
+      </div>
+    </a>
+
+    <a class="card monster" data-f="dansk engelsk" href="https://steffenhaaning88-rgb.github.io/ordriget/monsterjagt.html">
+      <div class="art"><span class="badge">DANSK &amp; ENGELSK</span><span class="side s1">🌲</span><span class="side s2">🔤</span><span class="emo">👾</span></div>
+      <div class="body">
+        <h2>Monsterjagt</h2>
+        <p>Monstrene er kommet ud af skoven! Vælg din helt, svar rigtigt på ordene, og jag dem væk.</p>
+        <div class="chips"><span class="chip">Dansk</span><span class="chip">Engelsk</span><span class="chip">Kamp</span></div>
+        <span class="play">Spil ▶</span>
+      </div>
+    </a>
+
+    <a class="card jul" data-f="jul" href="https://steffenhaaning88-rgb.github.io/Julespil/">
+      <div class="art"><span class="badge">JULESPIL</span><span class="side s1">🍬</span><span class="side s2">❄️</span><span class="emo">🎅</span></div>
+      <div class="body">
+        <h2>Sugar Rush</h2>
+        <p>Operation: Save Christmas! Forsvar julen i dette 3D-spil, hvor du bygger forsvar og stopper bølger af fjender. Vælg den sværhedsgrad, der passer dig.</p>
+        <div class="chips"><span class="chip">Jul</span><span class="chip">3D</span><span class="chip">Tårnforsvar</span></div>
+        <span class="play">Spil ▶</span>
+      </div>
+    </a>
+
+  </section>
+
+  <footer>
+    Alle spil er gratis, uden reklamer og uden konti.<br>
+    Dine fremskridt gemmes kun i din egen browser.
+  </footer>
+</main>
+
+<script>
+  // stars
+  (function(){
+    var box = document.getElementById('stars');
+    for (var i = 0; i < 70; i++) {
+      var s = document.createElement('i');
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDelay = (Math.random() * 3).toFixed(2) + 's';
+      var size = Math.random() < .2 ? 4 : 2;
+      s.style.width = s.style.height = size + 'px';
+      box.appendChild(s);
+    }
+  })();
+
+  // subject filter
+  (function(){
+    var buttons = document.querySelectorAll('.filters button');
+    var cards = document.querySelectorAll('.card');
+    buttons.forEach(function(b){
+      b.addEventListener('click', function(){
+        var f = b.dataset.f;
+        buttons.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        cards.forEach(function(c){
+          c.hidden = !(f === 'alle' || c.dataset.f.split(' ').indexOf(f) !== -1);
+        });
+      });
+    });
+  })();
+</script>
+</body>
+</html>
