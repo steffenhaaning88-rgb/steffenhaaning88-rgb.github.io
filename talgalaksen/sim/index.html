@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <link rel="icon" href="../icon-192.png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <meta name="theme-color" content="#05060d" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Træningssimulatoren · Tal-Galaksen</title>
+  <style>.hud{z-index:10;pointer-events:none;justify-content:space-between;gap:10px;display:flex;position:fixed;top:10px;left:10px;right:10px}.hud>*{pointer-events:auto}.stat{min-width:200px;padding:10px 14px}.bar{border:1px solid var(--line);background:#0b1428;border-radius:99px;height:8px;margin-top:5px;overflow:hidden}.bar>i{background:linear-gradient(90deg, var(--holo), var(--kraft));width:0;height:100%;transition:width .4s;display:block}#kraft>i{background:linear-gradient(90deg,#7a4dff,#ff5cf0)}.side{z-index:30;width:min(330px,100vw - 20px);max-height:calc(100vh - 90px);padding:14px;position:fixed;top:70px;right:10px;overflow:auto}.side label{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin:10px 0 4px;font-size:.8rem;display:block}.side select{width:100%}table{border-collapse:collapse;width:100%;font-size:.9rem}td{border-bottom:1px solid #78c8ff1f;padding:4px 2px}.start{z-index:40;background:#02040a8c;place-items:center;display:grid;position:fixed;inset:0}.start .holo{text-align:center;max-width:460px;padding:26px}</style>
+  <script type="module" crossorigin src="../assets/sim-BtQFeKJa.js"></script>
+  <link rel="modulepreload" crossorigin href="../assets/profile-Box0zR23.js">
+  <link rel="stylesheet" crossorigin href="../assets/profile-8ml7N3v-.css">
+</head>
+<body>
+  <canvas class="scene" id="c"></canvas>
+  <div class="hud">
+    <div class="stat holo">
+      <div><b id="kname"></b> · <span id="rank" style="color:var(--muted)"></span></div>
+      <div class="bar" id="xp"><i></i></div>
+      <div style="margin-top:8px;font-size:.85rem;color:var(--muted)">Tal-Kraft <span id="streak"></span></div>
+      <div class="bar" id="kraft"><i></i></div>
+    </div>
+    <div class="row" style="display:flex;gap:8px;align-items:flex-start">
+      <div class="stat holo" style="min-width:auto;text-align:center"><div style="font-size:.75rem;color:var(--muted)">ASTEROIDER</div><b id="score" style="font-size:1.4rem">0</b></div>
+      <button class="btn" id="bStats" title="Statistik">📊</button><button class="btn" id="bSet" title="Indstillinger">⚙️</button><a class="btn" href="../" title="Til start" style="text-decoration:none">🏠</a>
+    </div>
+  </div>
+  <div class="side holo hidden" id="settings">
+    <b>Indstillinger</b>
+    <label>Klassetrin</label><select id="sGrade"></select>
+    <label>Emne</label><select id="sTopic"></select>
+    <label>Sværhed</label><select id="sDiff"><option value="easy">Let</option><option value="medium">Mellem</option><option value="hard">Svær</option></select>
+    <label>Svar</label><select id="sMode"><option value="choose">Vælg mellem 4 svar</option><option value="type">Skriv selv</option></select>
+    <label>Lyd</label><select id="sMute"><option value="0">Til</option><option value="1">Fra</option></select>
+    <button class="btn primary" id="sDone" style="margin-top:14px;width:100%">Færdig</button>
+  </div>
+  <div class="side holo hidden" id="stats"></div>
+  <div class="start" id="start"><div class="holo">
+    <div class="title" style="font-size:1.6rem">Træningssimulatoren</div>
+    <p>Asteroider er på vej mod dit skib! Hvert rigtigt svar affyrer dine lasere. Fem rigtige i træk udløser et <b style="color:var(--kraft)">Kraftskud</b>.</p>
+    <p style="color:var(--muted);font-size:.9rem">Du kan ikke tabe. Svarer du forkert, ser du, hvordan man regner det.</p>
+    <button class="btn primary" id="go" style="font-size:1.2rem">Start ➜</button>
+  </div></div>
+</body>
+</html>
