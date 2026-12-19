@@ -1,0 +1,4 @@
+function e(){try{let e=document.createElement(`canvas`);return!!(window.WebGLRenderingContext&&(e.getContext(`webgl2`)||e.getContext(`webgl`)))}catch{return!1}}function t(t=`../`){return e()?!0:(document.body.innerHTML=`<div style="min-height:100vh;display:grid;place-items:center;padding:20px;font-family:system-ui;background:#05060d;color:#e8f3ff;text-align:center">
+    <div style="max-width:460px"><h1 style="color:#ffcf4a">3D virker ikke her</h1><p>Denne browser eller computer kan ikke vise 3D-grafik (WebGL), så spillet kan ikke starte.</p>
+    <p>Prøv i Chrome, Edge eller Safari i nyeste version, eller slå "hardwareacceleration" til i browserens indstillinger.</p>
+    <p><a href="${t}" style="color:#5fd4ff">Tilbage til Tal-Galaksen</a></p></div></div>`,!1)}export{t};
